@@ -1,0 +1,30 @@
+{
+  "name": "produce-interactive-deck-dsh",
+  "version": "0.1.0",
+  "description": "Build and review interactive HTML presentations with DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dsh/index.mjs",
+  "exports": {
+    ".": "./dsh/index.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "dsh/index.mjs",
+    "dsh/README.md",
+    "skills/produce-interactive-deck"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ethereal-Space-one/produce-interactive-deck.git"
+  },
+  "homepage": "https://github.com/Ethereal-Space-one/produce-interactive-deck#readme",
+  "keywords": ["dsh-plugin", "deepseek-harness", "agent-skills", "interactive-presentations"]
+}
