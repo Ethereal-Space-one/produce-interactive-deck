@@ -1,9 +1,9 @@
 # 在 DeepSeek Harness 使用互动演示 Skill
 
-从 [GitHub Releases](https://github.com/Ethereal-Space-one/produce-interactive-deck/releases) 下载 DSH 安装包。在下载目录执行以下命令，将 Skill 安装到 Web profile。
+从 [GitHub Releases](https://github.com/Ethereal-Space-one/produce-interactive-deck/releases/tag/v0.1.1) 下载 DSH 安装包。在下载目录执行以下命令，将 Skill 安装到 Web profile。
 
 ```sh
-dsh plugin --profile web add ./produce-interactive-deck-dsh-0.1.0.tgz
+dsh plugin --profile web add ./produce-interactive-deck-dsh-0.1.1.tgz
 ```
 
 重新打开该 profile，新建会话，选择 `/produce-interactive-deck`。插件通过宿主的文件系统 Skill 提供器读取安装包中的 `skills/produce-interactive-deck/`。该入口只注册这个目录，无需提供模型密钥。
