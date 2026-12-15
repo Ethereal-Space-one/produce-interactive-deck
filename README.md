@@ -10,7 +10,7 @@
 npx skills add Ethereal-Space-one/produce-interactive-deck --skill produce-interactive-deck
 ```
 
-需要固定版本时，从 [GitHub Releases](https://github.com/Ethereal-Space-one/produce-interactive-deck/releases) 下载通用 ZIP，解压后把整个 `produce-interactive-deck/` 放进下表对应目录。保留其中的 `agents/` 和 `references/`。
+需要固定版本时，从 [GitHub Releases](https://github.com/Ethereal-Space-one/produce-interactive-deck/releases/tag/v0.1.1) 下载通用 ZIP，解压后把整个 `produce-interactive-deck/` 放进下表对应目录。保留其中的 `agents/` 和 `references/`。
 
 | 宿主 | 项目内的安装目录 | 使用入口 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ npx skills add Ethereal-Space-one/produce-interactive-deck --skill produce-inter
 DSH 用户也可以从 Release 下载 `.tgz`，在下载目录运行以下命令。包内的适配器向 DSH 注册同一份 Skill。[DSH 安装与使用](dsh/README.md)
 
 ```sh
-dsh plugin --profile web add ./produce-interactive-deck-dsh-0.1.0.tgz
+dsh plugin --profile web add ./produce-interactive-deck-dsh-0.1.1.tgz
 ```
 
 ## 使用
@@ -40,18 +40,15 @@ dsh plugin --profile web add ./produce-interactive-deck-dsh-0.1.0.tgz
 
 实现和复审取决于宿主提供的文件、浏览器和图像能力。缺少实播或识图条件时，在交付说明中写清已验证的范围。
 
-## v0.1.0 验证范围
+## v0.1.1 验证范围
 
-| 宿主 | 本次实际检查 |
-| --- | --- |
-| Codex CLI | 在隔离项目安装，用本机 Codex 原生 `skills/list` 找到该 Skill 及其文件路径。 |
-| DSH | 在独立 Web profile 安装发行包；宿主的 Skill provider 枚举到本 Skill，读取了正文和引用文件。 |
-| Claude Code、Antigravity CLI | 用 `skills@1.10.1` 在两个全新项目分别执行对应的安装及列举命令，四个文件与本仓库逐字节一致。原生客户端内的调用尚待验证。 |
-
-本次检查覆盖安装和技能发现。四端调用模型生成完整演示的表现，仍需在各自的浏览器与识图环境中检验。
+- 通用 ZIP：在干净 Linux Codex 项目中解包并通过原生 `skills/list` 找到入口，未调用模型。
+- 《最后一班船》：在离线 Chromium 中复跑桌面和窄屏、普通与减少动态的四种配置，覆盖主线、试算、焦点恢复和重置。
+- DSH 包：与同版本源码逐文件核验。Claude Code、Antigravity 和 DSH 新版原生调用未在本轮重测。
 
 ## 源文件与发布包
 
+- [《最后一班船》](examples/last-ferry/README.md) 是无需联网的三幕试演，只随 GitHub 仓库提供，不进入 Skill 安装包。
 - [SKILL.md](skills/produce-interactive-deck/SKILL.md) 包含八个制作与复审阶段。
 - [工作记录与续做](skills/produce-interactive-deck/references/run-record.md) 定义跨会话交接要保留的信息。
 - [HTML 技术分析原文](skills/produce-interactive-deck/references/original-html-prompt.md) 保存设计参考。公开版将三处本机文件链接改为文件名。

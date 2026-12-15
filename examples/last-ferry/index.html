@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>最后一班船 · 三幕试演</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0e1b2a; color:#f6f4ed; font:17px/1.7 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+  main { width:min(1040px,91%); min-height:100svh; margin:auto; display:flex; flex-direction:column; justify-content:center; padding:28px 0 }
+  header,footer,.actions,.line { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+  header,footer { justify-content:space-between; color:#b9cad5; font-size:14px; letter-spacing:.08em }
+  header { padding-bottom:16px; border-bottom:1px solid #344655 }
+  b { color:#ffd48d }
+  h1,h2 { margin:0; font-family:"Songti SC","Noto Serif CJK SC",serif; line-height:1.4; text-wrap:balance }
+  h1 { font-size:clamp(30px,4.2vw,50px); outline:0 }
+  p { margin:12px 0; color:#cedbe5; text-wrap:pretty }
+  svg { display:block; width:100%; height:auto; margin:18px auto; max-width:870px }
+  svg text { fill:#e6edf0; font-size:20px; text-anchor:middle; letter-spacing:.1em }
+  #tracks path { fill:none; stroke:#bdced7; stroke-width:4; stroke-linecap:round }
+  #tracks path.on { stroke:#ffd48d; stroke-width:6; animation:trace .65s ease-out }
+  #tracks path.off { stroke:#758897; stroke-width:2; stroke-dasharray:5 8 }
+  @keyframes trace { from { stroke-dasharray:0 850 } to { stroke-dasharray:850 850 } }
+  @media (prefers-reduced-motion:reduce) { #tracks path.on { animation:none } }
+  .line { justify-content:space-between; padding:14px 0 22px }
+  button { cursor:pointer; padding:12px 20px; font:inherit; color:inherit; border:1px solid #718594; border-radius:11px; background:none; min-height:48px }
+  button:hover { background:#203d50 }
+  button:focus-visible { outline:3px solid #a5e9fa; outline-offset:4px }
+  .main { background:#ffd48d; color:#12202b; font-weight:650; border-color:transparent }
+  .main:hover { background:#ffe4ae }
+  .plain { border:none; text-decoration:underline; text-underline-offset:5px; color:#c5d6e2; font-size:16px }
+  .actions button { white-space:nowrap }
+  [hidden] { display:none }
+  footer { border-top:1px solid #344655; padding-top:15px }
+  dialog { color:#10273b; background:#f8f5ed; padding:30px; border:none; border-radius:16px; max-width:min(90%,455px) }
+  dialog p { color:#314e5d }
+  dialog button { color:#fff; background:#10273b }
+  dialog button:focus-visible { outline-color:#216582 }
+  dialog::backdrop { background:#030f1cd9 }
+  @media(max-width:640px) {
+    main { justify-content:flex-start; padding:20px 0 }
+    header,footer { font-size:12px }
+    .line { display:block }
+    svg { margin:27px auto }
+    svg text { font-size:28px }
+    .actions { margin-top:20px }
+    .actions button { flex:1; padding:12px 8px; font-size:16px }
+    .plain { padding-left:0 }
+  }
+</style>
+<main>
+  <header><span>夜行记 &nbsp; / &nbsp; 最后一班船</span><b id="count">01 / 03</b></header>
+  <svg viewBox="0 0 770 242" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M28 0H0V28" fill="none" stroke="#283d50" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="770" height="242" fill="url(#grid)"/>
+    <path fill="#1a3547" d="M0 146Q140 114 217 128T429 126T770 128V165Q612 146 450 166T0 172Z"/>
+    <path fill="#1b394c" d="M0 134V69H22V99H41V55H62V83H90V124H140V140Z"/>
+    <g fill="#f8d798"><circle cx="612" cy="34" r="17"/><rect x="46" y="67" width="4" height="6"/><rect x="10" y="78" width="5" height="8"/></g>
+    <path fill="#bfd2de" d="M719 129l7-44h12l8 44zM722 79l10-11 10 11z"/>
+    <path stroke="#f9cc82" stroke-width="6" d="M726 82h12"/>
+    <path fill="#92b4c6" d="M707 149h53l-8 9h-37zM723 145v-10h19v10Z"/>
+    <g id="tracks">
+      <path id="north" d="M106 124H161L238 51H531L607 124H665"/>
+      <path id="south" d="M106 124H161L238 197H531L607 124H665"/>
+    </g>
+    <g stroke="#ffd48d" stroke-width="4" fill="#0e1b2a"><circle cx="106" cy="124" r="9"/><circle cx="665" cy="124" r="9"/></g>
+    <text x="108" y="173">车站</text><text x="665" y="173">码头</text>
+    <text x="385" y="36">北线</text><text x="385" y="232">南线</text>
+  </svg>
+  <div class="line">
+    <div>
+      <h1 id="title" tabindex="-1">哪条路能赶上末班船？</h1>
+      <p id="detail">两班车都在 22:00 出发。码头 22:30 停止检票。</p>
+    </div>
+    <div class="actions">
+      <button id="a">选北线 · 24 分钟</button>
+      <button id="b">选南线 · 36 分钟</button>
+      <button class="main" id="check" hidden>到码头检票 →</button>
+      <button class="main" id="reset" hidden>重新开始</button>
+    </div>
+  </div>
+  <footer>
+    <span>三幕试演 · 路线与时间均为虚构</span>
+    <div><button class="plain" id="preview" aria-haspopup="dialog" hidden>试算另一条路</button>
+    <button class="plain" id="change" hidden>改选路线</button></div>
+  </footer>
+  <noscript>请在允许 JavaScript 的浏览器中打开这份离线演示。</noscript>
+</main>
+<dialog id="panel" aria-labelledby="question" aria-describedby="calculation">
+  <h2 id="question">如果走另一条路？</h2>
+  <p id="calculation"></p>
+  <form method="dialog"><button autofocus>关闭试算</button></form>
+</dialog>
+<script>
+  const byId = id => document.getElementById(id);
+  const title = byId('title'), detail = byId('detail'), panel = byId('panel');
+  const startingText = [title.textContent, detail.textContent];
+  const routes = [{name:'北线', minutes:24}, {name:'南线', minutes:36}];
+  let choice = null;
+
+  function show(scene) {
+    byId('count').textContent = '0' + scene + ' / 03';
+    byId('a').hidden = byId('b').hidden = scene !== 1;
+    byId('check').hidden = byId('preview').hidden = scene !== 2;
+    byId('change').hidden = scene === 1;
+    byId('reset').hidden = scene !== 3;
+    document.querySelectorAll('#tracks path').forEach((track, index) => {
+      track.setAttribute('class', choice === null ? '' : index === choice ? 'on' : 'off');
+    });
+    if (scene === 1) {
+      title.textContent = startingText[0];
+      detail.textContent = choice === null ? startingText[1] : '当前是' + routes[choice].name + '。' + startingText[1];
+    } else {
+      const {name, minutes} = routes[choice];
+      const arrival = '22:' + minutes;
+      const difference = Math.abs(30 - minutes);
+      if (scene === 2) {
+        title.textContent = name + '，' + arrival + ' 到达码头';
+        detail.textContent = '22:00 出发，车程 ' + minutes + ' 分钟。检票截止时间是 22:30。';
+      } else {
+        title.textContent = minutes < 30 ? '赶上了，还有 ' + difference + ' 分钟' : '错过了，晚了 ' + difference + ' 分钟';
+        detail.textContent = name + ' ' + arrival + ' 抵达，22:30 停止检票。本次旅程结束。';
+      }
+    }
+    title.focus();
+  }
+
+  function choose(index) {
+    choice = index;
+    show(2);
+  }
+  byId('a').onclick = () => choose(0);
+  byId('b').onclick = () => choose(1);
+  byId('check').onclick = () => show(3);
+  byId('change').onclick = () => show(1);
+  byId('reset').onclick = () => {
+    choice = null;
+    byId('calculation').textContent = '';
+    show(1);
+  };
+  byId('preview').onclick = () => {
+    const other = routes[1 - choice];
+    byId('calculation').textContent = '走' + other.name + '需 ' + other.minutes + ' 分钟，22:' + other.minutes +
+      ' 抵达。这里只是试算，你仍在' + routes[choice].name + '上。';
+    panel.showModal();
+  };
+  panel.onclose = () => byId('preview').focus();
+</script>
+</html>
